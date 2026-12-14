@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Randy Brown Insurance Agency: Excel Basics Simulation</title>
+<style>
+
+:root{--navy:#14213d;--blue:#1d4ed8;--gold:#fbbf24;--green:#166534;--red:#991b1b;--bg:#f4f6fb;--card:#fff;--ink:#172033}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:14px 16px}header h1{margin:0;font-size:1.25rem}
+main{max-width:820px;margin:0 auto;padding:14px}h2{margin:.3em 0;font-size:1.35rem}h3{margin:.4em 0}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #14213d18}
+button{font:inherit;min-height:46px;padding:9px 16px;border-radius:10px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:600;cursor:pointer}
+button.p{background:var(--blue);color:#fff}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.opts{display:grid;gap:8px;margin:10px 0}.opts button{text-align:left}
+button.good{background:#dcfce7;border-color:var(--green);color:var(--green)}button.bad{background:#fee2e2;border-color:var(--red);color:var(--red)}
+.menu{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.menu button{text-align:left;padding:14px}.menu small{display:block;color:#475569;font-weight:400}
+.badge{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--gold);background:#fffbeb;border-radius:99px;padding:4px 12px;margin:3px;font-weight:700;font-size:.9rem}
+.badge.off{border-style:dashed;border-color:#94a3b8;background:#fff;color:#475569}
+.pop{animation:pop .6s}@keyframes pop{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.in{animation:in .6s both}@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d2{animation-delay:.35s}.d3{animation-delay:.7s}
+.stage{background:linear-gradient(#e0ecff,#fff);border:2px solid #c7d7fe;border-radius:14px;min-height:270px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.who{display:flex;gap:12px;align-items:center;margin-top:10px}.who svg{flex:none}
+.cap{background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;flex:1}
+.talk .mouth{animation:talk .28s infinite alternate}.mouth{transform-origin:50px 68px;transform:scaleY(.3)}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+.eye{animation:blink 4s infinite;transform-origin:50px 45px}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.big{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.eqn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.box{border:3px solid var(--navy);border-radius:12px;padding:10px 14px;background:#fff;min-width:105px}
+.box.hi{background:var(--gold);transform:scale(1.08)}
+.t{width:100%;max-width:360px;margin:6px auto;font-weight:600}.t .n{border-bottom:4px solid var(--navy);padding:4px;font-weight:800}
+.t .s{display:grid;grid-template-columns:1fr 1fr}.t .s>div{padding:6px;min-height:70px}.t .s>div:first-child{border-right:4px solid var(--navy)}
+table{border-collapse:collapse;width:100%;max-width:520px;margin:6px auto;background:#fff;font-size:.95rem}th,td{border:1px solid #94a3b8;padding:5px 8px;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#e0ecff}
+.coin{display:inline-block;background:var(--gold);border:2px solid #92400e;border-radius:99px;padding:3px 10px;font-weight:800;animation:fly 1.8s infinite}
+@keyframes fly{0%{transform:translateX(-50px);opacity:0}30%,70%{opacity:1}100%{transform:translateX(50px);opacity:0}}
+.beam{transition:transform 1s}.fb{min-height:1.4em;font-weight:600}
+.bar{height:10px;background:#dbe2f0;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);transition:width .4s}
+input,select{font:inherit;padding:9px;border-radius:8px;border:2px solid #64748b;max-width:100%}
+canvas{width:100%;height:auto;border:1px solid #94a3b8}
+#app:focus{outline:none}
+.hero{background:linear-gradient(160deg,#0b1437,#1e3a8a 60%,#6d28d9);color:#fff;border-radius:22px;padding:16px;text-align:center;box-shadow:0 10px 30px #14213d55}
+.hero h2{font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.15;margin:6px 0 12px}.hero h2 span{color:#fde047}.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.hero svg{width:100%;height:auto;border-radius:16px;border:3px solid #fff}
+.cta{width:100%;margin-top:12px;background:#fbbf24;border-color:#fbbf24;color:#14213d;font-size:1.25rem;font-weight:800;animation:pulse 2s infinite}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;list-style:none;padding:0;margin:12px 0 0}.chips li{border:1px solid #ffffff88;border-radius:99px;padding:3px 11px;font-size:.85rem}
+.path{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.path button{width:100%;height:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:var(--ink);border:2px solid #dbe2f0;border-left:10px solid var(--k);border-radius:16px;box-shadow:0 4px 12px #14213d1c}
+.path svg{flex:none}.path span{display:block}.path em{display:block;font-style:normal;font-size:.78rem;font-weight:800;text-transform:uppercase;color:var(--k)}.path b{display:block}.path small{color:#475569;font-weight:400}
+.c0{--k:#1d4ed8}.c1{--k:#0f766e}.c2{--k:#7c3aed}.c3{--k:#be123c}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.tile{color:#fff;border:0;border-radius:16px;padding:18px 10px}.tile b{display:block;font-size:1.1rem}.tile span{font-weight:400;font-size:.85rem}.gymt{background:#0f766e}.fin{background:#6d28d9}
+.bob{animation:bob 3s ease-in-out infinite}.float{animation:bob 2.4s ease-in-out infinite}.cloud{animation:drift 14s ease-in-out infinite alternate}.cloud.slow{animation-duration:22s}
+.glow{animation:glow 3s infinite;transform-origin:348px 46px}.beat{animation:none}.eye2{animation:blink 4s infinite;transform-origin:0 19px}
+@keyframes bob{50%{translate:0 -6px}}@keyframes drift{to{translate:60px 0}}@keyframes glow{50%{scale:1.2}}@keyframes pulse{50%{box-shadow:0 0 0 8px #fbbf2455}}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%}}
+
+#scene{width:100%;height:auto}.m2{transform-box:fill-box;transform-origin:center}.talk .m2{animation:talk .25s infinite alternate}
+.walk{animation:walkin 1.6s ease-out both}.k2{animation-delay:.7s}.k3{animation-delay:1.3s}@keyframes walkin{from{translate:220px 0;opacity:0}20%{opacity:1}}
+.rise{animation:in .8s both}.pop1{animation:in .8s .5s both}.type{clip-path:inset(0 0 0 0);animation:typing 1.6s steps(11) 2.2s both}@keyframes typing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .8s ease-out both}.g1{animation-delay:3.4s}.g2{animation-delay:3.7s}.g3{animation-delay:4s}@keyframes grow{from{transform:scaleY(0)}}
+.wave{animation:wave .7s ease-in-out 1.8s 6 alternate}@keyframes wave{to{rotate:-22deg}}
+.xl{overflow:auto;border:2px solid #15803d;border-radius:8px;background:#fff;max-height:380px}
+.xl table{border-collapse:collapse;margin:0;width:max-content;max-width:none;font-size:.9rem}
+.xl th,.xl td{border:1px solid #cbd5e1;padding:0;text-align:center}.xl th{background:#e2efe6;position:sticky;top:0;padding:4px 8px}
+.xl td button{min-height:40px;min-width:86px;width:100%;border:0;border-radius:0;background:transparent;color:#172033;font-weight:400;padding:4px 8px;text-align:left}
+.xl td button.num{text-align:right}.xl td button.sel{outline:3px solid #15803d;outline-offset:-3px;background:#dcfce7}.xl td button.tgt{background:#fef3c7}
+.xl td button.b{font-weight:800}.xl td button.fill{background:#bfdbfe}
+.fx{display:flex;gap:6px;margin:8px 0;align-items:center}.fx input{flex:1;min-width:0;font-family:ui-monospace,monospace}.fx b{min-width:44px}
+.keys button{min-width:44px;min-height:44px;padding:4px 10px;font-family:ui-monospace,monospace}
+.snack{font-size:2.6rem;display:inline-block;margin:2px 6px}.snack.off{filter:grayscale(1);opacity:.3}
+.chart{width:100%;max-width:460px;height:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px}
+label.pv{display:block;margin:6px 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header><h1>Randy Brown Insurance Agency: Excel Basics</h1></header>
+<main id="app" tabindex="-1"></main>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), app=$("#app");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+let st={done:{},name:"Ivey",final:false,rate:0.95,sound:true,voice:""};
+try{Object.assign(st,JSON.parse(localStorage.getItem("rbxl")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("rbxl",JSON.stringify(st))}catch(e){}};
+/* ---------- voice ---------- */
+const synth=window.speechSynthesis; let token=0, timer=null;
+const voices=()=>synth?synth.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+function voiceFor(who){const v=voices(); if(!v.length)return null;
+ const rank=x=>(/natural|neural|premium|enhanced/i.test(x.name)?4:0)+(/Google US|Samantha|Aria|Jenny|Ava/i.test(x.name)?2:0)+(/en.US/i.test(x.lang)?1:0);
+ const s=v.slice().sort((a,b)=>rank(b)-rank(a)); const main=s.find(x=>x.name===st.voice)||s[0];
+ if(who==="R")return main; return s.find(x=>x!==main&&/Guy|Daniel|Alex|Male|David|Aaron|Ryan|Andrew/i.test(x.name)&&!/Female/i.test(x.name))||main}
+function hush(){token++;clearTimeout(timer);if(synth)synth.cancel();document.querySelectorAll(".talk").forEach(e=>e.classList.remove("talk"))}
+function say(text,who="R",onend){hush();const my=token;
+ const av=$("#av-"+who); if(av)av.classList.add("talk");
+ const finish=()=>{if(my!==token)return;clearTimeout(timer);if(av)av.classList.remove("talk");token++;if(onend)onend()};
+ const est=(text.split(/\s+/).length/2.4/st.rate)*1000+900;
+ if(!st.sound||!synth){timer=setTimeout(finish,est);return}
+ const parts=text.replace(/Dr\./g,"Doctor").replace(/\$([\d,]+)/g,"$1 dollars").match(/[^.?!]+[.?!]*/g)||[text]; let i=0;
+ const next=()=>{if(my!==token)return; if(i>=parts.length)return finish();
+  const u=new SpeechSynthesisUtterance(parts[i].trim()); const v=voiceFor(who); if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
+  u.rate=st.rate;u.pitch=who==="R"?0.7:who==="S"?0.9:1.15;if(who==="R")u.rate=st.rate*0.9;u.onend=()=>{i++;next()};
+  u.onerror=()=>{if(my===token){clearTimeout(timer);timer=setTimeout(finish,est)}};synth.speak(u)};
+ next();clearTimeout(timer);timer=setTimeout(finish,est*2+4000)}
+
+
+voiceFor=function(who){const v=voices();if(!v.length)return null;
+ const good=x=>(/natural|neural|premium|enhanced/i.test(x.name)?2:0)+(/en.US/i.test(x.lang)?1:0),s=v.slice().sort((a,b)=>good(b)-good(a));
+ const male=s.filter(x=>/Guy|Daniel|Alex|\bMale|David|Aaron|Ryan|Andrew|Christopher|Eric|Mark|Fred/i.test(x.name)&&!/Female/i.test(x.name));
+ if(who==="I")return s.find(x=>!male.includes(x))||s[0];
+ return (who==="R"?male[0]:male[1]||male[0])||s[0]};
+function avatar(who){
+ const wrap=(label,inner)=>`<svg id="av-${who}" width="86" height="96" viewBox="0 0 100 112" role="img" aria-label="${label}">${inner}<g class="eye"><circle cx="39" cy="46" r="3.5"/><circle cx="61" cy="46" r="3.5"/></g></svg>`;
+ if(who==="R")return wrap("Professor Minton, an older gentleman with white hair, a mustache, glasses and a bow tie",`<path d="M12 112c2-28 18-34 38-34s36 6 38 34z" fill="#6b4f3a"/><circle cx="50" cy="48" r="30" fill="#e8b996"/><g fill="#f1f5f9" stroke="#cbd5e1"><ellipse cx="20" cy="46" rx="8" ry="14"/><ellipse cx="80" cy="46" rx="8" ry="14"/></g><path d="M34 25q16-6 32 0M36 31q14-4 28 0" fill="none" stroke="#c98f6b" stroke-width="1.5"/><path d="M31 38q8-6 16-1M53 37q8-5 16 1" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#334155" stroke-width="2"><circle cx="39" cy="46" r="8"/><circle cx="61" cy="46" r="8"/><path d="M47 46h6"/></g><ellipse class="mouth" cx="50" cy="68" rx="8" ry="6" fill="#5b1220"/><path d="M50 58q-10-4-18 6q10 4 18-1q8 5 18 1q-8-10-18-6z" fill="#f1f5f9" stroke="#cbd5e1"/><path d="M50 84l-14-8v16zM50 84l14-8v16z" fill="#be123c"/><circle cx="50" cy="84" r="4" fill="#881337"/>`);
+ return wrap("Randy Brown, insurance agency owner",`<path d="M12 112c2-28 18-34 38-34s36 6 38 34z" fill="#1e3a8a"/><path d="M46 80h8l5 28-9 4-9-4z" fill="#dc2626"/><circle cx="50" cy="48" r="30" fill="#d9a066"/><path d="M20 40q2-28 30-26t30 26q-10-12-30-12t-30 12z" fill="#57534e"/><ellipse class="mouth" cx="50" cy="68" rx="9" ry="7" fill="#5b1220"/>`)}
+
+/* ---------- formula engine ---------- */
+const COLS="ABCDEFGH";
+const addr=(c,r)=>COLS[c]+r, parse=a=>{const m=/^\$?([A-H])\$?(\d+)$/.exec(a);return m?[COLS.indexOf(m[1]),+m[2]]:null};
+function range(a,b){const p=parse(a),q=parse(b),out=[];for(let r=Math.min(p[1],q[1]);r<=Math.max(p[1],q[1]);r++)for(let c=Math.min(p[0],q[0]);c<=Math.max(p[0],q[0]);c++)out.push(addr(c,r));return out}
+function evalCell(data,a,seen){const v=data[a];if(typeof v==="string"&&v[0]==="="){if(seen.has(a))throw"#CIRC!";seen.add(a);const x=evalF(data,v,seen);seen.delete(a);return x}return v===undefined?"":v}
+function evalF(data,src,seen=new Set()){
+ const toks=src.slice(1).match(/\s+|"[^"]*"|\$?[A-Za-z]\$?\d+|[A-Za-z]+|\d*\.?\d+|<>|<=|>=|[-+*/^(),:=<>%]|./g)||[];
+ const t=toks.filter(x=>!/^\s+$/.test(x));let i=0;const peek=()=>t[i],eat=x=>{if(x&&t[i]!==x)throw"#ERROR!";return t[i++]};
+ const num=v=>{if(v==="")return 0;if(typeof v==="boolean")return +v;if(typeof v!=="number")throw"#VALUE!";return v};
+ function cmp(){let a=add();while(["=","<>","<",">","<=",">="].includes(peek())){const o=eat(),b=add(),x=typeof a==="string"?a.toLowerCase():a,y=typeof b==="string"?b.toLowerCase():b;a=o==="="?x===y:o==="<>"?x!==y:o==="<"?x<y:o===">"?x>y:o==="<="?x<=y:x>=y}return a}
+ function add(){let a=mul();while(peek()==="+"||peek()==="-"){const o=eat(),b=mul();a=o==="+"?num(a)+num(b):num(a)-num(b)}return a}
+ function mul(){let a=pow();while(peek()==="*"||peek()==="/"){const o=eat(),b=pow();if(o==="/"){if(num(b)===0)throw"#DIV/0!";a=num(a)/num(b)}else a=num(a)*num(b)}return a}
+ function pow(){let a=un();while(peek()==="^"){eat();a=num(a)**num(un())}return a}
+ function un(){if(peek()==="-"){eat();return -num(un())}let v=atom();if(peek()==="%"){eat();v=num(v)/100}return v}
+ function atom(){const x=eat();if(x===undefined)throw"#ERROR!";
+  if(x==="("){const v=cmp();eat(")");return v}
+  if(x[0]==='"')return x.slice(1,-1);
+  if(/^\d*\.?\d+$/.test(x))return +x;
+  if(/^\$?[A-Za-z]\$?\d+$/.test(x)){const a=x.toUpperCase().replace(/\$/g,"");if(!parse(a))throw"#REF!";if(peek()===":"){eat();const b=String(eat()).toUpperCase().replace(/\$/g,"");if(!parse(b))throw"#REF!";return {range:range(a,b)}}return evalCell(data,a,seen)}
+  if(/^[A-Za-z]+$/.test(x)){const f=x.toUpperCase();if(peek()!=="(")throw"#NAME?";eat("(");const args=[];if(peek()!==")"){do{args.push(cmp())}while(peek()===","&&eat())}eat(")");return call(f,args)}
+  throw"#ERROR!"}
+ function call(f,args){const cells=r=>r&&r.range?r.range.map(a=>evalCell(data,a,seen)):[r];
+  const nums=()=>args.flatMap(cells).filter(v=>typeof v==="number");
+  const match=(v,c)=>{const m=/^(<>|<=|>=|<|>|=)?(.*)$/.exec(String(c)),op=m[1]||"=",raw=m[2],n=raw!==""&&!isNaN(raw)?+raw:null;const a=n!==null?v:String(v).toLowerCase(),b=n!==null?n:raw.toLowerCase();if(n!==null&&typeof v!=="number")return op==="<>";return op==="="?a===b:op==="<>"?a!==b:op==="<"?a<b:op===">"?a>b:op==="<="?a<=b:a>=b};
+  if(f==="SUM")return nums().reduce((s,v)=>s+v,0);
+  if(f==="AVERAGE"){const n=nums();if(!n.length)throw"#DIV/0!";return n.reduce((s,v)=>s+v,0)/n.length}
+  if(f==="MIN")return Math.min(...nums());if(f==="MAX")return Math.max(...nums());
+  if(f==="COUNT")return nums().length;if(f==="COUNTA")return args.flatMap(cells).filter(v=>v!=="").length;
+  if(f==="ROUND"){const p=10**num(args[1]);return Math.round(num(args[0])*p)/p}
+  if(f==="IF"){const v=args[0];return v?args[1]:(args.length>2?args[2]:false)}
+  if(f==="COUNTIF")return cells(args[0]).filter(v=>match(v,args[1])).length;
+  if(f==="SUMIF"){const a=cells(args[0]),b=args[2]?cells(args[2]):a;return a.reduce((s,v,k)=>s+(match(v,args[1])&&typeof b[k]==="number"?b[k]:0),0)}
+  throw"#NAME?"}
+ let v=cmp();if(i<t.length)throw"#ERROR!";if(v&&v.range)throw"#VALUE!";return v}
+const value=(data,a)=>{try{return evalCell(data,a,new Set())}catch(e){return typeof e==="string"?e:"#ERROR!"}};
+const show=(v,fmt)=>typeof v==="number"?(fmt==="$"?"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):fmt==="%"?Math.round(v*100)+"%":String(Math.round(v*100)/100)):v===true?"TRUE":v===false?"FALSE":v;
+const shiftF=(f,dr,dc=0)=>f.replace(/"[^"]*"|(\$?)([A-Ha-h])(\$?)(\d+)/g,(m,d1,c,d2,r)=>c===undefined?m:d1+(d1?c.toUpperCase():COLS[COLS.indexOf(c.toUpperCase())+dc])+d2+(d2?r:+r+dr));
+const toData=rows=>{const d={};rows.forEach((row,r)=>row.forEach((v,c)=>{if(v!=="")d[addr(c,r+1)]=v}));return d};
+
+/* ---------- sheet view ---------- */
+function sheet(el,data,{onpick,sel=[],fmt={},bold=[],tgt=[],fill=[],ncol,nrow}={}){
+ const cells=Object.keys(data).concat(tgt).map(parse).filter(Boolean);
+ const C=ncol||Math.max(...cells.map(p=>p[0]))+1,R=nrow||Math.max(...cells.map(p=>p[1]));
+ const old=el.querySelector(".xl"),sl=old?old.scrollLeft:0,stp=old?old.scrollTop:0;
+ let h=`<div class="xl" tabindex="0" role="region" aria-label="Practice spreadsheet"><table><tr><th></th>${[...Array(C)].map((_,c)=>`<th scope="col">${COLS[c]}</th>`).join("")}</tr>`;
+ for(let r=1;r<=R;r++){h+=`<tr><th scope="row">${r}</th>`;for(let c=0;c<C;c++){const a=addr(c,r),v=value(data,a),s=show(v,fmt[a]);
+  h+=`<td><button data-a="${a}" class="${typeof v==="number"?"num":""} ${sel.includes(a)?"sel":""} ${bold.includes(a)?"b":""} ${tgt.includes(a)?"tgt":""} ${fill.includes(a)?"fill":""}" aria-label="${a}: ${esc(s===""?"empty":s)}" aria-pressed="${sel.includes(a)}">${esc(s)}</button></td>`}h+="</tr>"}
+ el.innerHTML=h+"</table></div>";const x=el.querySelector(".xl");x.scrollLeft=sl;x.scrollTop=stp;
+ if(onpick)el.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{onpick(b.dataset.a);const n=el.querySelector(`[data-a="${b.dataset.a}"]`);if(n)n.focus({preventScroll:true})})}
+
+/* ---------- tasks ---------- */
+const next=(box,done,ok)=>{const b=document.createElement("button");b.className="p";b.textContent="Continue";b.onclick=()=>done(ok);box.querySelector(".after").appendChild(b);b.focus()};
+const shell=(box,q,body)=>{box.innerHTML=`<p><b>${q.q}</b></p><button class="hear">Hear the question</button>${body}<div class="fb" role="status"></div><div class="after"></div>`;box.querySelector(".hear").onclick=()=>say(q.q,"R");return m=>box.querySelector(".fb").innerHTML=m};
+
+function ask(box,q,{test=false,done}){
+ let tries=0;
+ const finish=(fb,ok,msg)=>{box.querySelectorAll(".lock").forEach(x=>x.disabled=true);fb(msg);next(box,done,ok&&tries===1)};
+ if(q.type==="mc"){const opts=shuffle(q.opts);const fb=shell(box,q,`<div class="opts">${opts.map((o,i)=>`<button class="lock" data-i="${i}">${esc(o)}</button>`).join("")}</div>`);
+  box.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{tries++;const o=opts[b.dataset.i],ok=o===q.a;b.classList.add(ok?"good":"bad");b.textContent=(ok?"✓ ":"✗ ")+o;
+   if(ok||test)finish(fb,ok,(ok?"✓ Correct. ":`✗ The answer is ${esc(q.a)}. `)+q.why);else{b.disabled=true;fb("✗ Not yet. "+q.hint)}})}
+ else if(q.type==="sel"){const data=toData(q.rows);let sel=[],first=null;
+  const fb=shell(box,q,`<p class="nb"></p><div class="sh"></div><button class="p lock chk">Check selection</button>`);
+  const draw=()=>{sheet(box.querySelector(".sh"),data,{sel,onpick:a=>{if(box.querySelector(".chk").disabled)return;if(first&&q.cells.length>1){sel=range(first,a);first=null}else{sel=[a];first=a}draw()}});
+   box.querySelector(".nb").textContent=sel.length?`Name box: ${sel[0]}${sel.length>1?":"+sel[sel.length-1]:""}`:(q.cells.length>1?"Tap the first cell, then the last cell.":"Tap a cell.")};
+  draw();box.querySelector(".chk").onclick=()=>{if(!sel.length)return fb("Select a cell first.");tries++;const ok=String(sel)===String(q.cells);
+   if(ok||test)finish(fb,ok,ok?"✓ Correct. "+q.why:`✗ The answer is ${q.cells[0]}${q.cells.length>1?":"+q.cells.at(-1):""}. ${q.why}`);else fb(`✗ You selected ${sel[0]}${sel.length>1?" to "+sel.at(-1):""}. ${q.hint}`)}}
+ else if(q.type==="f")formulaTask(box,q,test,finish,()=>tries++);
+ else if(q.type==="fmt")formatTask(box,q,test,finish,()=>tries++);
+ else if(q.type==="sort")sortTask(box,q,test,finish,()=>tries++);
+ else if(q.type==="chart")chartTask(box,q,test,finish,()=>tries++);
+ else if(q.type==="pivot")pivotTask(box,q,test,finish,()=>tries++)}
+
+/* change the numbers to prove a formula really uses the cells */
+const scramble=(data,k)=>{const d={...data};Object.keys(d).forEach((a,i)=>{if(typeof d[a]==="number")d[a]=d[a]<1?d[a]+0.01*k*((i%3)+1):d[a]+k*((i*7)%11+1)*13});return d};
+const refsIn=f=>(f.replace(/"[^"]*"/g,"").toUpperCase().match(/\$?[A-H]\$?\d+(:\$?[A-H]\$?\d+)?/g)||[]).map(x=>x.replace(/\$/g,""));
+function checkFormula(data,cells,user,model){
+ if(!user.startsWith("="))return isNaN(user.replace(/[$,%]/g,""))?"Every formula starts with an equal sign.":"You typed a number. Start with = and use cell references, so the answer updates when the data changes.";
+ for(let k=0;k<3;k++){const base=k?scramble(data,k):{...data},u={...base},m={...base};
+  cells.forEach((a,i)=>{u[a]=shiftF(user,i);m[a]=shiftF(model,i)});
+  for(let i=0;i<cells.length;i++){const a=cells[i],x=value(u,a),y=value(m,a);
+   if(typeof x==="string"&&x[0]==="#"&&i>0)return `The first cell works, but ${a} shows ${x} after filling down. A reference that must stay put needs dollar signs, such as $B$1.`;
+   if(typeof x==="string"&&x[0]==="#")return `${a} shows ${x}. ${x==="#NAME?"?"Check the spelling of the function.":x==="#DIV/0!"?"Something is being divided by an empty cell or zero.":x==="#VALUE!"?"The formula is doing math with text or a whole range.":"Check parentheses, commas and quotation marks."}`;
+   const same=typeof y==="number"?typeof x==="number"&&Math.abs(x-y)<1e-6:x===y;
+   if(!same){if(k)return "The answer matches today's numbers, but it would be wrong if the data changed. Use cell references, not typed numbers.";
+    if(i>0)return `The first cell works, but ${a} is wrong after filling down. A reference that must stay put needs dollar signs, such as $B$1.`;
+    const want=refsIn(model),got=refsIn(user);return `${a} shows ${show(x)}. ${String(want)!==String(got)?`Check which cells you used. You used ${got.join(", ")||"none"}.`:"Check your operators and order of operations."}`}}}
+ const need=/^=\s*([A-Z]+)\(/.exec(model);if(need&&!user.toUpperCase().includes(need[1]+"("))return `The value is right. Now use the ${need[1]} function.`;
+ return ""}
+
+function formulaTask(box,q,test,finish,count){
+ const data=toData(q.rows),cells=q.cells;let entered=false,lastTap=null;
+ const fb=shell(box,q,`<div class="fx"><b class="nb">${cells[0]}</b><input class="lock in" aria-label="Formula for cell ${cells[0]}" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type a formula"></div>
+ <div class="row keys">${["=","+","-","*","/","(",")",":",",","$",">",'"'].map(k=>`<button class="lock" data-k='${k}' aria-label="Insert ${k}">${k}</button>`).join("")}<button class="lock" data-k="⌫" aria-label="Delete">⌫</button></div>
+ <p><small>Tip: after typing =, tap cells to add them to the formula.</small></p><div class="sh"></div><div class="row"><button class="p lock ent">Enter</button>${cells.length>1?`<button class="lock dn">Enter and fill down to ${cells.at(-1)}</button>`:""}<button class="lock help">Show me the steps</button></div>`);
+ const input=box.querySelector(".in"),view={...data};
+ const draw=()=>sheet(box.querySelector(".sh"),view,{tgt:cells,fmt:q.fmt||{},onpick:a=>{if(input.disabled||!input.value.startsWith("="))return fb(`Cell ${a} holds ${esc(show(value(view,a))||"nothing")}. Type = first to build a formula.`);
+   const v=input.value;if(lastTap&&v.endsWith(lastTap))input.value=v.slice(0,-lastTap.length)+a;else input.value=v+a;lastTap=a}});
+ draw();
+ input.oninput=()=>lastTap=null;
+ box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{lastTap=null;input.value=b.dataset.k==="⌫"?input.value.slice(0,-1):input.value+b.dataset.k});
+ const enter=filling=>{const u=input.value.trim();if(!u)return fb("Type a formula first.");
+  if(cells.length>1&&!filling){view[cells[0]]=u;draw();return fb(`${cells[0]} now shows ${esc(show(value(view,cells[0])))}. Use the fill down button to copy it.`)}
+  count();cells.forEach((a,i)=>view[a]=u.startsWith("=")?shiftF(u,i):u);draw();const err=checkFormula(data,cells,u,q.model);
+  if(!err)finish(fb,true,`✓ Correct. ${q.why}`);else if(test)finish(fb,false,`✗ One correct formula is <code>${esc(q.model)}</code>. ${q.why}`);else{fb("✗ Not yet. "+esc(err)+" Hint: "+q.hint);st.sound&&say("Not yet. Read the feedback and try again.")}};
+ box.querySelector(".ent").onclick=()=>enter(false);if(cells.length>1)box.querySelector(".dn").onclick=()=>enter(true);
+ input.onkeydown=e=>{if(e.key==="Enter")enter(false)};
+ box.querySelector(".help").onclick=()=>fb(`Steps: 1. Start with =. 2. ${q.hint} 3. Press ${cells.length>1?"Enter and fill down":"Enter"}. Model: <code>${esc(q.model)}</code>. Type it yourself to lock it in.`)}
+
+function formatTask(box,q,test,finish,count){
+ const data=toData(q.rows),fmt={};let bold=[],sel=[],first=null;
+ const fb=shell(box,q,`<div class="row"><button class="lock" data-f="b">Bold</button><button class="lock" data-f="$">$ Currency</button><button class="lock" data-f="%">% Percent</button></div><p class="nb">Tap the first cell, then the last cell. Then tap a format button.</p><div class="sh"></div>`);
+ const draw=()=>sheet(box.querySelector(".sh"),data,{sel,fmt,bold,onpick:a=>{if(box.querySelector("[data-f]").disabled)return;if(first){sel=range(first,a);first=null}else{sel=[a];first=a}draw()}});draw();
+ box.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(!sel.length)return fb("Select cells first.");count();const f=b.dataset.f,ok=f===q.f&&String(sel)===String(q.cells);
+  if(f==="b")bold=sel.slice();else sel.forEach(a=>fmt[a]=f);draw();
+  if(ok)finish(fb,true,"✓ Correct. "+q.why);else if(test)finish(fb,false,"✗ "+q.why);else{fb(`✗ Not yet. ${f!==q.f?"Check which format button the task asks for.":"Right button, but check the range: "+q.cells[0]+" to "+q.cells.at(-1)+"."}`);bold=[];Object.keys(fmt).forEach(k=>delete fmt[k]);first=null;draw()}})}
+
+function sortTask(box,q,test,finish,count){
+ const head=q.rows[0];let body=q.rows.slice(1);
+ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
+ const fb=shell(box,q,`<label class="pv">Sort by <select class="lock sc">${opt(head)}</select></label><label class="pv">Order <select class="lock so"><option value="1">A to Z / smallest to largest</option><option value="-1">Z to A / largest to smallest</option></select></label>
+ <label class="pv">Filter column <select class="lock fc"><option value="">No filter</option>${opt(head)}</select></label><label class="pv">Show only <select class="lock fv"><option value="">All</option></select></label><button class="p lock ap">Apply</button><div class="sh"></div>`);
+ const g=s=>box.querySelector(s);
+ const draw=rows=>sheet(g(".sh"),toData([head,...rows]),{bold:head.map((_,c)=>addr(c,1)),ncol:head.length,nrow:rows.length+1});draw(body);
+ g(".fc").onchange=()=>{const c=head.indexOf(g(".fc").value);g(".fv").innerHTML=`<option value="">All</option>`+(c<0?"":opt([...new Set(body.map(r=>r[c]))]))};
+ g(".ap").onclick=()=>{count();const sc=head.indexOf(g(".sc").value),o=+g(".so").value,fc=head.indexOf(g(".fc").value),fv=g(".fv").value;
+  let rows=body.slice().sort((a,b)=>o*(typeof a[sc]==="number"?a[sc]-b[sc]:String(a[sc]).localeCompare(b[sc])));if(fc>=0&&fv)rows=rows.filter(r=>String(r[fc])===fv);draw(rows);
+  const w=q.want,errs=[];if(w.sort&&(head[sc]!==w.sort||o!==w.dir))errs.push(`sort by ${w.sort}, ${w.dir<0?"largest first":"A to Z or smallest first"}`);if(w.filter&&(head[fc]!==w.filter||fv!==w.value))errs.push(`filter ${w.filter} to show only ${w.value}`);if(!w.filter&&fc>=0&&fv)errs.push("remove the filter");
+  if(!errs.length)finish(fb,true,"✓ Correct. "+q.why);else if(test)finish(fb,false,"✗ You needed to "+errs.join(" and ")+".");else fb("✗ Not yet. You still need to "+errs.join(" and ")+".")}}
+
+function bars(labels,vals,type,title){const W=460,H=240,max=Math.max(...vals,1),tot=vals.reduce((a,b)=>a+b,0),col=["#1d4ed8","#0f766e","#7c3aed","#be123c","#b45309","#15803d"];let g="";
+ if(type==="Pie"){let a=-Math.PI/2;vals.forEach((v,i)=>{const b=a+v/tot*2*Math.PI,x=t=>130+100*Math.cos(t),y=t=>125+100*Math.sin(t);g+=`<path d="M130 125L${x(a)} ${y(a)}A100 100 0 ${b-a>Math.PI?1:0} 1 ${x(b)} ${y(b)}Z" fill="${col[i%6]}" stroke="#fff" stroke-width="2"/><rect x="255" y="${50+i*30}" width="16" height="16" fill="${col[i%6]}"/><text x="278" y="${63+i*30}" font-size="14">${labels[i]} ${Math.round(v/tot*100)}%</text>`;a=b})}
+ else{const n=vals.length,s=400/n,pts=vals.map((v,i)=>[40+s*i+s/2,205-v/max*165]);
+  vals.forEach((v,i)=>{g+=`${type==="Column"?`<rect x="${pts[i][0]-s*.32}" y="${pts[i][1]}" width="${s*.64}" height="${205-pts[i][1]}" fill="${col[i%6]}"><animate attributeName="height" from="0" to="${205-pts[i][1]}" dur=".6s"/><animate attributeName="y" from="205" to="${pts[i][1]}" dur=".6s"/></rect>`:`<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="5" fill="#1d4ed8"/>`}<text x="${pts[i][0]}" y="${pts[i][1]-8}" text-anchor="middle" font-size="12">${v.toLocaleString()}</text><text x="${pts[i][0]}" y="224" text-anchor="middle" font-size="12">${labels[i]}</text>`});
+  if(type==="Line")g+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#1d4ed8" stroke-width="3"/>`;g+=`<path d="M40 205h400" stroke="#475569"/>`}
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${type} chart of ${title}: ${labels.map((l,i)=>l+" "+vals[i]).join(", ")}"><text x="230" y="20" text-anchor="middle" font-weight="700">${title}</text>${g}</svg>`}
+function chartTask(box,q,test,finish,count){
+ const fb=shell(box,q,`<table><tr><th>${q.cat}</th><th>${q.val}</th></tr>${q.labels.map((l,i)=>`<tr><td>${l}</td><td>${q.vals[i].toLocaleString()}</td></tr>`).join("")}</table><p>Insert a chart:</p><div class="row">${["Column","Line","Pie"].map(t=>`<button class="lock" data-c="${t}">${t}</button>`).join("")}</div><div class="cv"></div>`);
+ box.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{count();const t=b.dataset.c;box.querySelector(".cv").innerHTML=bars(q.labels,q.vals,t,q.val+" by "+q.cat);
+  if(t===q.a)finish(fb,true,"✓ Correct. "+q.why);else if(test)finish(fb,false,`✗ A ${q.a} chart fits best. ${q.why}`);else fb(`✗ A ${t} chart can be drawn, but it is not the best choice here. ${q.hint}`)})}
+
+/* ---------- agency data and pivot tables ---------- */
+const FIELDS=["Month","Policy","Payment","Agent","Premium"];
+const SALES=(()=>{let s=7;const r=n=>{s=(s*48271)%2147483647;return s%n};const months=["Jan","Feb","Mar"],types=["Auto","Home","Life","Business"],base={Auto:900,Home:1200,Life:600,Business:2000};
+ return [...Array(48)].map((_,i)=>{const p=types[r(4)];return {Month:months[Math.floor(i/16)],Policy:p,Payment:["Monthly","Annual"][r(2)],Agent:["Ava","Ben","Cruz"][r(3)],Premium:base[p]+50*r(9)}})})();
+const ORDER={Month:["Jan","Feb","Mar"]};
+const uniq=f=>ORDER[f]||[...new Set(SALES.map(r=>r[f]))].sort();
+function pivot({rows,cols,agg,ff,fv}){const data=SALES.filter(r=>!ff||!fv||r[ff]===fv);
+ const calc=a=>!a.length?0:agg==="Count"?a.length:agg==="Average"?a.reduce((s,r)=>s+r.Premium,0)/a.length:a.reduce((s,r)=>s+r.Premium,0);
+ const R=uniq(rows).filter(v=>data.some(r=>r[rows]===v)),C=cols?uniq(cols).filter(v=>data.some(r=>r[cols]===v)):[];
+ return {R,C,cell:(a,b)=>calc(data.filter(r=>r[rows]===a&&(!b||r[cols]===b))),colT:b=>calc(data.filter(r=>r[cols]===b)),rowT:a=>calc(data.filter(r=>r[rows]===a)),all:calc(data)}}
+const nf=(v,agg)=>agg==="Count"?String(v):"$"+Math.round(v).toLocaleString("en-US");
+function pivotHTML(c){const p=pivot(c);return `<div class="xl" tabindex="0" role="region" aria-label="PivotTable result"><table><tr><th>${c.rows}</th>${p.C.map(x=>`<th>${x}</th>`).join("")}<th>${p.C.length?"Grand Total":c.agg+" of Premium"}</th></tr>${p.R.map(a=>`<tr><th scope="row">${a}</th>${p.C.map(b=>`<td style="padding:6px 10px">${nf(p.cell(a,b),c.agg)}</td>`).join("")}<td style="padding:6px 10px"><b>${nf(p.rowT(a),c.agg)}</b></td></tr>`).join("")}<tr><th scope="row">Grand Total</th>${p.C.map(b=>`<td style="padding:6px 10px"><b>${nf(p.colT(b),c.agg)}</b></td>`).join("")}<td style="padding:6px 10px"><b>${nf(p.all,c.agg)}</b></td></tr></table></div>`}
+const csv=()=>{const a=document.createElement("a");a.href="data:text/csv;charset=utf-8,"+encodeURIComponent([FIELDS.join(","),...SALES.map(r=>FIELDS.map(f=>r[f]).join(","))].join("\n"));a.download="Randy-Brown-policy-sales.csv";a.click()};
+function pivotTask(box,q,test,finish,count){
+ const cats=FIELDS.slice(0,4),o=(a,none)=>(none?`<option value="">${none}</option>`:`<option value="">Choose a field</option>`)+a.map(x=>`<option>${x}</option>`).join("");
+ const fb=shell(box,q,`<p>Source: 48 policy sales. First rows:</p><table><tr>${FIELDS.map(f=>`<th>${f}</th>`).join("")}</tr>${SALES.slice(0,3).map(r=>`<tr>${FIELDS.map(f=>`<td>${r[f]}</td>`).join("")}</tr>`).join("")}</table>
+ <p><b>PivotTable Fields</b></p><label class="pv">Rows <select class="lock pr">${o(cats)}</select></label><label class="pv">Columns <select class="lock pc">${o(cats,"None")}</select></label><label class="pv">Values: Premium, summarized by <select class="lock pa"><option>Sum</option><option>Count</option><option>Average</option></select></label><label class="pv">Filters <select class="lock pf">${o(cats,"None")}</select></label><label class="pv">Filter shows <select class="lock pv2"><option value="">All</option></select></label><div class="pt"></div>
+ ${q.ask?`<div class="quest" hidden><p><b>${q.ask}</b></p><div class="opts"></div></div>`:`<button class="p lock chk">Check my PivotTable</button>`}`);
+ const g=s=>box.querySelector(s),cfg=()=>({rows:g(".pr").value,cols:g(".pc").value,agg:g(".pa").value,ff:g(".pf").value,fv:g(".pv2").value});
+ const problems=c=>{const w=q.want,e=[];if(c.rows!==w.rows)e.push(`put ${w.rows} in Rows`);if((c.cols||"")!==(w.cols||""))e.push(w.cols?`put ${w.cols} in Columns`:"set Columns to None");if(c.agg!==w.agg)e.push(`summarize by ${w.agg}`);if(w.ff&&(c.ff!==w.ff||c.fv!==w.fv))e.push(`filter ${w.ff} to ${w.fv}`);if(!w.ff&&c.fv)e.push("remove the filter");return e};
+ let shown=false;
+ const draw=()=>{const c=cfg();g(".pt").innerHTML=c.rows?pivotHTML(c):"<p>Choose a Rows field to see the PivotTable.</p>";
+  if(q.ask&&!shown&&!problems(c).length){shown=true;g(".quest").hidden=false;fb("✓ Your PivotTable is set up correctly. Now read it.");const p=pivot(c),best=p.R.slice().sort((a,b)=>p.rowT(b)-p.rowT(a))[0];
+    const box2=g(".quest .opts");shuffle(p.R).forEach(x=>{const b=document.createElement("button");b.textContent=x;b.className="lock";b.onclick=()=>{count();const ok=x===best;b.classList.add(ok?"good":"bad");b.textContent=(ok?"✓ ":"✗ ")+x;
+      if(ok||test)finish(fb,ok,(ok?"✓ Correct. ":`✗ It is ${best}. `)+`${best} totals ${nf(p.rowT(best),c.agg)}.`);else{b.disabled=true;fb("✗ Not that one. Compare the Grand Total column.")}};box2.appendChild(b)})}};
+ g(".pf").onchange=()=>{const f=g(".pf").value;g(".pv2").innerHTML=`<option value="">All</option>`+(f?uniq(f).map(x=>`<option>${x}</option>`).join(""):"");draw()};
+ [".pr",".pc",".pa",".pv2"].forEach(s=>g(s).onchange=draw);draw();
+ if(!q.ask)g(".chk").onclick=()=>{count();const e=problems(cfg());if(!e.length)finish(fb,true,"✓ Correct. "+q.why);else if(test)finish(fb,false,"✗ You needed to "+e.join(", ")+".");else fb("✗ Not yet. You still need to "+e.join(", ")+".")}}
+
+/* ---------- lessons ---------- */
+const mini=(rows,f)=>`<table class="in"><tr><th></th>${rows[0].map((_,c)=>`<th>${COLS[c]}</th>`).join("")}</tr>${rows.map((r,i)=>`<tr><th>${i+1}</th>${r.map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table>${f?`<div class="big" style="font-family:monospace">${f}</div>`:""}`;
+const list=(t,a)=>`<div class="big">${t}</div>${a.map((x,i)=>`<div class="box in ${["","d2","d3",""][i]||""}" style="margin:4px;width:100%;max-width:430px">${x}</div>`).join("")}`;
+const R=(t,v)=>["R",t,v], S=(t,v)=>["S",t,v];
+const F=(q,rows,cells,model,hint,why,fmt)=>({type:"f",q,rows,cells:[].concat(cells),model,hint,why,fmt});
+const M=(q,a,others,hint,why)=>({type:"mc",q,a,opts:[a,...others],hint,why});
+const P=[["Item","Premium","Policies"],["Auto",900,12],["Home",1200,7],["Life",600,5]];
+const Q4=[["Agent","Jan","Feb","Mar"],["Ava",4200,5100,4800],["Ben",3900,4400,5600],["Cruz",5000,4700,5300],["Dee",3100,3600,4100]];
+const COMM=[["Rate",0.1,""],["Agent","Sales","Commission"],["Ava",14100,""],["Ben",13900,""],["Cruz",15000,""],["Dee",10800,""]];
+const CL=[["Client","Type","Premium"],["Lopez","Auto",950],["Shah","Home",1300],["King","Auto",880],["Diaz","Life",640],["Ford","Home",1150],["Webb","Auto",1020]];
+const L=[
+{t:"Basic Formulas",badge:"Formula Starter",snack:["🍪","warm chocolate chip cookie"],goal:["how cells are named","how to write formulas with +, -, * and /","the order of operations"],
+video:[S("Hi Ivey, I am Randy Brown. I run an insurance agency, and I need help with my spreadsheets. Let's start with formulas.",list("Chapter 1",["Basic formulas"])),
+R("A cell is named by its column letter and row number. Here, B2 holds the auto premium, 900, and C2 holds 12 policies.",mini(P)),
+R("Every formula starts with an equal sign. To get total auto premiums, type equals B2 times C2. The asterisk means multiply.",mini(P,"=B2*C2")),
+R("Use plus to add, minus to subtract, asterisk to multiply, and slash to divide.",list("Operators",["+ add","- subtract","* multiply","/ divide"])),
+R("Excel follows the order of operations. Parentheses come first, then multiply and divide, then add and subtract. Equals 2 plus 3 times 4 is 14, but with parentheses around 2 plus 3, it is 20.",list("Order",["=2+3*4 gives 14","=(2+3)*4 gives 20"]))],
+qs:[{type:"sel",q:"Select the cell that holds the Home premium.",rows:P,cells:["B3"],hint:"Find the Home row and the Premium column.",why:"Column B, row 3 is B3."},
+F("In D2, multiply the auto premium by the number of auto policies.",P,"D2","=B2*C2","Multiply B2 by C2.","The asterisk multiplies."),
+F("In B5, add the three premiums using plus signs.",P,"B5","=B2+B3+B4","Add B2, B3 and B4.","Plus adds cells one by one."),
+F("In D3, find how many more policies Auto sold than Home.",P,"D3","=C2-C3","Subtract C3 from C2.","Minus subtracts."),
+F("In D4, divide the Home premium by 12 to get a monthly amount.",P,"D4","=B3/12","Divide B3 by 12.","The slash divides."),
+F("In B6, add the Auto and Home premiums, then multiply by 2.",P,"B6","=(B2+B3)*2","Put the addition in parentheses.","Parentheses are calculated first."),
+M("What does =10-2*3 give?","4",["24","6","16"],"Multiply before you subtract.","2 times 3 is 6, and 10 minus 6 is 4.")]},
+{t:"Functions",badge:"Function Fan",snack:["🍩","sprinkle donut"],goal:["how SUM, AVERAGE, MIN, MAX and COUNT work","how to write a range"],
+video:[S("I have monthly sales for four agents. Adding one cell at a time takes forever.",mini(Q4)),
+R("A function is a built-in formula. A range is written with a colon. B2 colon B5 means every cell from B2 through B5.",mini(Q4,"=SUM(B2:B5)")),
+R("SUM adds. AVERAGE finds the mean. MIN gives the smallest, MAX gives the largest, and COUNT counts cells with numbers.",list("Functions",["=SUM(B2:B5)","=AVERAGE(B2:B5)","=MIN and =MAX","=COUNT(B2:B5)"]))],
+qs:[F("In B6, total the January sales.",Q4,"B6","=SUM(B2:B5)","Use SUM with B2:B5.","SUM adds the whole range."),
+F("In E2, total Ava's three months.",Q4,"E2","=SUM(B2:D2)","The range runs across row 2.","Ranges can go across a row."),
+F("In C6, find the average February sales.",Q4,"C6","=AVERAGE(C2:C5)","Use AVERAGE with C2:C5.","AVERAGE is the total divided by the count."),
+F("In D6, find the highest March sales.",Q4,"D6","=MAX(D2:D5)","Use MAX.","MAX returns the largest number."),
+F("In B7, find the lowest January sales.",Q4,"B7","=MIN(B2:B5)","Use MIN.","MIN returns the smallest number."),
+F("In C7, count the February entries.",Q4,"C7","=COUNT(C2:C5)","Use COUNT.","COUNT counts numbers."),
+F("In E6, total every sale from January through March.",Q4,"E6","=SUM(B2:D5)","Select the whole block, B2 to D5.","A range can cover rows and columns.")]},
+{t:"Copying Formulas",badge:"Dollar Sign Pro",snack:["🥨","salted soft pretzel"],goal:["how formulas change when copied","when to lock a cell with dollar signs"],
+video:[S("I pay every agent the same commission rate, typed once in B1. When I copy my formula down, it breaks.",mini(COMM)),
+R("When you fill a formula down, its references move down too. That is a relative reference.",list("Relative",["Row 3: =B3","Filled down: =B4, then =B5"])),
+R("To keep a reference in place, add dollar signs. Dollar B dollar 1 always points to B1. That is an absolute reference. In desktop Excel on Windows, the F4 key adds the dollar signs.",mini(COMM,"=B3*$B$1"))],
+qs:[F("In C3, calculate Ava's commission, then fill down to C6.",COMM,["C3","C4","C5","C6"],"=B3*$B$1","Multiply B3 by the rate, and lock the rate as $B$1.","B3 moves as you fill, and $B$1 stays.",{C3:"$",C4:"$",C5:"$",C6:"$",B1:"%"}),
+F("In E2, total Ava's months, then fill down to E5.",Q4,["E2","E3","E4","E5"],"=SUM(B2:D2)","Use a normal SUM. No dollar signs are needed.","Each row totals its own cells."),
+F("In E2, find each agent's share of January sales: their January divided by the total of B2:B5. Fill down to E5.",Q4,["E2","E3","E4","E5"],"=B2/SUM($B$2:$B$5)","Lock the total range: SUM($B$2:$B$5).","The top number moves and the total stays.",{E2:"%",E3:"%",E4:"%",E5:"%"}),
+M("You copy =A1+$B$1 down one row. What does the copy say?","=A2+$B$1",["=A2+$B$2","=A1+$B$1","=B2+$B$1"],"Only the reference without dollar signs moves.","A1 becomes A2, and $B$1 stays.")]},
+{t:"IF, COUNTIF and SUMIF",badge:"Logic Leader",snack:["🧁","frosted cupcake"],goal:["how to make Excel decide with IF","how to count and add only what matches"],
+video:[S("I want Excel to flag big policies, and count just the auto clients.",mini(CL)),
+R("IF has three parts: a test, the result if true, and the result if false. Text goes in quotation marks.",mini(CL,'=IF(C2>1000,"Review","OK")')),
+R("COUNTIF counts the cells that match. SUMIF checks one range and adds the matching cells from another.",list("Match and total",['=COUNTIF(B2:B7,"Auto")','=SUMIF(B2:B7,"Auto",C2:C7)']))],
+qs:[F('In D2, show "Review" if the premium is over 1000, otherwise "OK". Fill down to D7.',CL,["D2","D3","D4","D5","D6","D7"],'=IF(C2>1000,"Review","OK")','Test C2>1000, then "Review", then "OK".',"IF chooses between two results."),
+F("In B8, count the Auto clients.",CL,"B8",'=COUNTIF(B2:B7,"Auto")','COUNTIF needs the range B2:B7 and "Auto" in quotes.',"COUNTIF counts matches."),
+F("In C8, total the premiums for Auto clients only.",CL,"C8",'=SUMIF(B2:B7,"Auto",C2:C7)','SUMIF: the types, then "Auto", then the premiums.',"SUMIF adds only matching rows."),
+F("In C9, total the Home premiums.",CL,"C9",'=SUMIF(B2:B7,"Home",C2:C7)','Same pattern with "Home".',"Change the criterion to total another group.")]},
+{t:"Formatting",badge:"Clean Sheet Champ",snack:["🍓","chocolate-dipped strawberry"],goal:["how to make headers stand out","how to show money and percentages"],
+video:[S("My numbers are right, but clients cannot read them.",mini(COMM)),
+R("Select the cells first, then choose the format. Bold the header row, show money as currency, and show rates as percentages. Formatting changes how a value looks, not the value.",list("Format",["Bold headers","Currency for money","Percent for rates"]))],
+qs:[{type:"fmt",q:"Bold the header row, A1 to C1.",rows:CL,cells:["A1","B1","C1"],f:"b",why:"Bold headers are easy to find."},
+{type:"fmt",q:"Show the premiums, C2 to C7, as currency.",rows:CL,cells:["C2","C3","C4","C5","C6","C7"],f:"$",why:"Currency adds the dollar sign and two decimals."},
+{type:"fmt",q:"Show the rate in B1 as a percent. Tap B1 twice, then Percent.",rows:COMM,cells:["B1"],f:"%",why:"0.1 displays as 10%."}]},
+{t:"Sort and Filter",badge:"Data Detective",snack:["🍿","bowl of buttery popcorn"],goal:["how to put rows in order","how to show only the rows you need"],
+video:[S("I need my biggest premiums first, and sometimes just the home clients.",mini(CL)),
+R("Sorting reorders whole rows, so each client stays with the right premium. Filtering hides rows without deleting them. In Excel, both are on the Data tab.",list("Data tab",["Sort: change the order","Filter: show only some rows"]))],
+qs:[{type:"sort",q:"Sort the clients by premium, largest first.",rows:CL,want:{sort:"Premium",dir:-1},why:"The biggest premium is now on top."},
+{type:"sort",q:"Sort the clients by name, A to Z.",rows:CL,want:{sort:"Client",dir:1},why:"The names are alphabetical."},
+{type:"sort",q:"Show only Home policies, smallest premium first.",rows:CL,want:{sort:"Premium",dir:1,filter:"Type",value:"Home"},why:"You sorted and filtered together."}]},
+{t:"Charts",badge:"Chart Artist",snack:["🍕","slice of pizza"],goal:["which chart fits which question","how to insert a chart"],
+video:[S("My team likes pictures better than rows of numbers.",bars(["Auto","Home","Life"],[24,14,10],"Column","Policies")),
+R("Use a column chart to compare categories, a line chart to show change over time, and a pie chart to show parts of one whole. In Excel, select the data, then use the Insert tab.",list("Choose",["Column: compare","Line: trend over time","Pie: parts of a whole"]))],
+qs:[{type:"chart",q:"Show how monthly premiums changed over six months.",cat:"Month",val:"Premiums",labels:["Jan","Feb","Mar","Apr","May","Jun"],vals:[16200,17800,19800,19100,21500,23000],a:"Line",hint:"Think about change over time.",why:"A line shows the trend."},
+{type:"chart",q:"Compare the number of claims for each policy type.",cat:"Type",val:"Claims",labels:["Auto","Home","Life","Business"],vals:[31,18,4,11],a:"Column",hint:"You are comparing separate categories.",why:"Columns make sizes easy to compare."},
+{type:"chart",q:"Show each payment method's share of all policies.",cat:"Payment",val:"Policies",labels:["Monthly","Annual"],vals:[65,35],a:"Pie",hint:"The two parts add up to the whole.",why:"A pie shows parts of one whole."}]},
+{t:"PivotTables",badge:"Pivot Master",snack:["🍨","ice cream sundae"],goal:["what a PivotTable does","how to use Rows, Columns, Values and Filters","how to create one in Excel"],
+video:[S("I have 48 sales from three months. Which policy type brings in the most? I do not want to write a dozen formulas.",list("48 sales",["Month, Policy, Payment, Agent, Premium"])),
+R("A PivotTable summarizes a long list without changing it. In Excel, click a cell in your data, choose Insert, then PivotTable, then OK.",list("Make one",["Click inside the data","Insert, then PivotTable","Choose OK"])),
+R("Then drag field names into four areas. Rows lists the groups. Columns splits them across the top. Values does the math. Filters limits which records are counted.",list("Four areas",["Rows: the groups","Columns: across the top","Values: sum, count or average","Filters: which records"])),
+R("Here are total premiums with Policy in Rows.",pivotHTML({rows:"Policy",cols:"",agg:"Sum"}))],
+qs:[{type:"pivot",q:"Show total premiums for each policy type.",want:{rows:"Policy",agg:"Sum"},why:"Rows gives the groups and Sum does the math."},
+{type:"pivot",q:"Count the policies each agent sold.",want:{rows:"Agent",agg:"Count"},why:"Count tallies the records."},
+{type:"pivot",q:"Show total premiums by month, split by payment method.",want:{rows:"Month",cols:"Payment",agg:"Sum"},why:"Columns splits each month."},
+{type:"pivot",q:"Show the average premium for each policy type, for January only.",want:{rows:"Policy",agg:"Average",ff:"Month",fv:"Jan"},why:"The filter limits the records to January."},
+{type:"pivot",q:"Total the premiums by agent, then name the top seller.",want:{rows:"Agent",agg:"Sum"},ask:"Which agent brought in the most premium?"},
+{type:"pivot",q:"Total the premiums by policy type, then find the leader.",want:{rows:"Policy",agg:"Sum"},ask:"Which policy type brought in the most premium?"}]}
+];
+
+/* ---------- practice generators ---------- */
+const rnd=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const grid=()=>[["Agent","Jan","Feb","Mar"],...["Ava","Ben","Cruz","Dee"].map(n=>[n,rnd(2000,6000,100),rnd(2000,6000,100),rnd(2000,6000,100)])];
+const gBasic=()=>{const g=grid(),r=rnd(2,5),[txt,m]=pick([["add January and February",`=B${r}+C${r}`],["subtract January from March",`=D${r}-B${r}`],["multiply January by 10%",`=B${r}*10%`],["divide the three month total by 3",`=(B${r}+C${r}+D${r})/3`]]);return F(`In E${r}, ${txt} for ${g[r-1][0]}.`,g,"E"+r,m,"Use the cells in row "+r+".","One correct formula is "+m+".")};
+const gFunc=()=>{const g=grid(),c=pick(["B","C","D"]),f=pick(["SUM","AVERAGE","MIN","MAX"]),word={SUM:"total",AVERAGE:"average",MIN:"lowest",MAX:"highest"}[f];return F(`In ${c}6, find the ${word} for ${g[0]["ABCD".indexOf(c)]}.`,g,c+"6",`=${f}(${c}2:${c}5)`,`Use ${f} on ${c}2 through ${c}5.`,`=${f}(${c}2:${c}5)`)};
+const gAbs=()=>{const g=grid().map((r,i)=>[r[0],i?r[1]:"Sales",""]),rate=pick([0.05,0.08,0.1,0.12]);g[0][2]="Commission";g.push(["Rate",rate,""]);return F("In C2, multiply sales by the rate in B6, then fill down to C5.",g,["C2","C3","C4","C5"],"=B2*$B$6","Lock the rate with dollar signs.","$B$6 stays while B2 moves.",{B6:"%"})};
+const gIf=()=>{const g=grid(),n=pick([3000,4000,5000]),r=rnd(2,5);return F(`In E${r}, show "Bonus" if ${g[r-1][0]}'s January is over ${n}, otherwise "None".`,g,"E"+r,`=IF(B${r}>${n},"Bonus","None")`,"IF(test, value if true, value if false).",`=IF(B${r}>${n},"Bonus","None")`)};
+const gPivot=()=>{const rows=pick(["Month","Policy","Payment","Agent"]),agg=pick(["Sum","Count","Average"]),cols=Math.random()<.5?"":pick(["Month","Policy","Payment","Agent"].filter(x=>x!==rows));return {type:"pivot",q:`Show the ${agg==="Count"?"number of policies":agg.toLowerCase()+" of premiums"} by ${rows}${cols?", split by "+cols:""}.`,want:{rows,cols,agg},why:"That is exactly the summary requested."}};
+const DRILLS=[["Basic formulas",gBasic],["Functions",gFunc],["Dollar signs",gAbs],["IF decisions",gIf],["PivotTables",gPivot]];
+
+/* ---------- screens ---------- */
+function screen(h){hush();app.innerHTML=h;window.scrollTo(0,0);app.focus({preventScroll:true})}
+const back=`<button onclick="home()">Back to menu</button>`;
+const count=()=>L.filter((l,i)=>st.done[i]).length;
+const shelf=()=>L.map((l,i)=>`<span class="snack ${st.done[i]?"":"off"}" role="img" aria-label="${l.snack[1]}${st.done[i]?", earned":", not yet earned"}">${l.snack[0]}</span>`).join("");
+const CHEAT=`<p>Start with <b>=</b>. Order: ( ), then * /, then + -.</p><table><tr><th>Goal</th><th>Formula</th></tr>${[["Add","=SUM(B2:B5)"],["Mean","=AVERAGE(B2:B5)"],["Smallest, largest","=MIN( ) =MAX( )"],["Lock a cell","$B$1"],["Decide",'=IF(C2&gt;1000,"Yes","No")'],["Count matches",'=COUNTIF(B2:B7,"Auto")'],["Add matches",'=SUMIF(B2:B7,"Auto",C2:C7)']].map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td></tr>`).join("")}</table>`;
+/* ---------- animated opening ---------- */
+const oldMan=`<circle cy="18" r="23" fill="#e8b996"/><g fill="#f1f5f9" stroke="#cbd5e1"><ellipse cx="-23" cy="17" rx="6" ry="11"/><ellipse cx="23" cy="17" rx="6" ry="11"/></g><path d="M-10 2q10-4 20 0" fill="none" stroke="#c98f6b"/><g class="eye2" fill="#111"><circle cx="-8" cy="17" r="3"/><circle cx="8" cy="17" r="3"/></g><g fill="none" stroke="#334155" stroke-width="2"><circle cx="-8" cy="17" r="7"/><circle cx="8" cy="17" r="7"/><path d="M-1 17h2"/></g><ellipse class="m2" cx="0" cy="33" rx="6" ry="4" fill="#5b1220"/><path d="M0 24q-8-3-14 6q8 3 14-1q6 4 14 1q-6-9-14-6z" fill="#f1f5f9" stroke="#cbd5e1"/><path d="M0 45l-11-6v12zM0 45l11-6v12z" fill="#be123c"/>`;
+const actor=(id,x,skin,hair,coat,label,kind)=>`<g transform="translate(${x} 168)"><g class="walk ${kind}" id="av-${id}"><g class="bob">
+<rect x="-17" y="86" width="13" height="30" rx="5" fill="#1f2937"/><rect x="4" y="86" width="13" height="30" rx="5" fill="#1f2937"/>
+<path d="M-30 90q0-50 30-50t30 50z" fill="${coat}" stroke="#14213d" stroke-width="2"/>${id==="S"?`<path d="M-5 42h10l4 30-9 8-9-8z" fill="#dc2626"/>`:""}
+<g class="${id==="S"?"wave":""}" style="transform-origin:24px 58px"><path d="M22 58q22 0 24-20" fill="none" stroke="${coat}" stroke-width="11" stroke-linecap="round"/><circle cx="46" cy="35" r="7" fill="${skin}"/></g>
+${id!=="I"?"":`<path d="M-28 22q0-38 28-38t28 38v${id==="I"?30:8}q-10 6-13-8h-30q-4 14-13 6z" fill="${hair}"/>`}
+${id==="R"?oldMan:`<circle cy="18" r="23" fill="${skin}"/><path d="${id==="S"?"M-24 12q4-24 26-22q22 2 22 22q-24-6-48 0z":"M-23 12q4-23 25-21q21 2 21 21q-27 2-35-10q-3 8-11 10z"}" fill="${hair}"/>
+<g class="eye2" fill="#111"><circle cx="-8" cy="17" r="3"/><circle cx="8" cy="17" r="3"/></g>
+<ellipse class="m2" cx="0" cy="30" rx="7" ry="4" fill="#5b1220"/>`}
+<rect x="-33" y="92" width="66" height="17" rx="8" fill="#fff" stroke="#14213d"/><text y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#14213d">${label}</text></g></g></g>`;
+const SCENE=()=>`<svg id="scene" viewBox="0 0 400 300" role="img" aria-label="Randy Brown waves outside his insurance office while Ivey and Professor Minton, an older gentleman, walk up, a spreadsheet fills in a formula, bars grow, and snacks float by">
+<rect width="400" height="300" fill="#bae6fd"/><circle class="glow" cx="30" cy="30" r="18" fill="#fde047"/>
+<g class="cloud" fill="#fff"><ellipse cx="90" cy="30" rx="28" ry="10"/><ellipse cx="105" cy="23" rx="17" ry="11"/></g>
+<rect y="252" width="400" height="48" fill="#15803d"/><path d="M0 262h400" stroke="#86efac" stroke-width="3"/>
+<g class="rise"><rect x="18" y="72" width="164" height="185" fill="#fff7ed" stroke="#14213d" stroke-width="3"/><path d="M10 76l90-30 90 30z" fill="#b91c1c" stroke="#14213d" stroke-width="3"/><rect x="30" y="86" width="140" height="42" rx="6" fill="#14213d"/><text x="100" y="104" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">RANDY BROWN</text><text x="100" y="120" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">INSURANCE</text><rect x="42" y="142" width="34" height="34" fill="#7dd3fc" stroke="#14213d"/><rect x="124" y="142" width="34" height="34" fill="#7dd3fc" stroke="#14213d"/></g>
+<g class="pop1"><rect x="202" y="24" width="184" height="132" rx="10" fill="#fff" stroke="#15803d" stroke-width="4"/><path d="M202 50h184M248 50v106M294 50v106M340 50v106M202 76h184M202 102h184" stroke="#cbd5e1" stroke-width="2"/>
+<g class="type"><text x="294" y="43" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#15803d">=SUM(B2:B5)</text></g>
+<rect class="grow g1" x="256" y="124" width="28" height="30" fill="#1d4ed8"/><rect class="grow g2" x="302" y="104" width="28" height="50" fill="#7c3aed"/><rect class="grow g3" x="348" y="82" width="28" height="72" fill="#be123c"/></g>
+${actor("S",96,"#d9a066","#57534e","#1e3a8a","RANDY","k1")}${actor("I",236,"#f1c27d","#3f2412","#f59e0b","IVEY","k2")}${actor("R",330,"#e8b996","#f1f5f9","#6b4f3a","MINTON","k3")}
+<g font-size="24" aria-hidden="true"><text class="float" x="176" y="44">🍪</text><text class="float d2" x="158" y="208">🍩</text><text class="float d3" x="370" y="186">🧁</text></g></svg>`;
+const OPENING=[["S","Hi Ivey! I am Randy Brown, and my spreadsheets need help."],["I","I am ready. But where do I start?"],["R","With basic formulas. Every badge earns you a snack. Let's go!"]];
+const WHO={S:"Randy",I:"Ivey",R:"Professor Minton"};
+function playOpening(){const s=$("#scene");s.outerHTML=SCENE();let k=0;
+ const go=()=>{const [w,t]=OPENING[k];$("#introcap").innerHTML=`<b>${WHO[w]}:</b> ${t}`;say(t,w,()=>{if(++k<OPENING.length)go()})};go()}
+
+function home(){const n=count();
+ screen(`<section class="hero"><div class="kicker">Excel basics adventure</div><h2>Ivey, help Randy Brown<br><span>tame his spreadsheets</span></h2>
+ ${SCENE()}
+ <div class="row" style="justify-content:center"><button id="intro">▶ Play the opening with voices</button></div>
+ <p class="cap" id="introcap" role="status" style="margin:0 0 4px">Meet Randy, Ivey and Professor Minton.</p>
+ <button class="cta" onclick="lesson(${Math.max(0,L.findIndex((l,i)=>!st.done[i]))})">▶ ${n?"Keep going":"Start with basic formulas"}</button></section>
+ <div class="card"><h3>Ivey's snack shelf: ${n} of ${L.length}</h3><div>${shelf()}</div></div>
+ <ol class="path">${L.map((l,i)=>`<li class="c${i%4}"><button onclick="lesson(${i})"><span class="snack" aria-hidden="true">${l.snack[0]}</span><span><em>Chapter ${i+1}</em><b>${l.t}</b><small>${st.done[i]?"Earned ✓":"Earn"}: ${l.badge}</small></span></button></li>`).join("")}</ol>
+ <div class="duo"><button class="tile gymt" onclick="gym()"><b>Practice Gym</b><span>Fresh drills</span></button><button class="tile fin" onclick="finalTest()"><b>Final Challenge</b><span>${n<L.length?"Unlocks with all badges":"Earn your certificate"}</span></button></div>
+ <details class="card"><summary><b>Cheat sheet</b></summary>${CHEAT}</details>
+ <details class="card"><summary><b>Sound and practice file</b></summary><div class="row"><button id="snd" aria-pressed="${st.sound}">Voice-over: ${st.sound?"on":"off"}</button><button onclick="csv()">Download data to try in Excel</button></div></details>`);
+ $("#intro").onclick=playOpening;
+ $("#snd").onclick=e=>{st.sound=!st.sound;save();hush();e.target.textContent="Voice-over: "+(st.sound?"on":"off");e.target.setAttribute("aria-pressed",st.sound)}}
+function lesson(i){const l=L[i],video=l.video;let k=0,playing=false;
+ screen(`<div class="card"><h2>Chapter ${i+1}: ${l.t}</h2><p><b>By the end of this lesson, you will learn:</b></p><ul>${l.goal.map(g=>`<li>${g}</li>`).join("")}</ul></div>
+ <div class="card"><h3>Watch</h3><div class="stage" id="stage" style="overflow-x:auto"></div><div class="who"><span id="face"></span><div class="cap" id="cap"></div></div><div class="row"><button class="p" id="play">Play</button><button id="prev">Previous scene</button><button id="nxt">Next scene</button></div><p id="pos"></p><details><summary>Read the transcript</summary>${video.map(s=>`<p><b>${s[0]==="R"?"Professor Minton":"Randy"}:</b> ${s[1]}</p>`).join("")}</details></div>
+ <div class="row"><button class="p" onclick="activity(${i})">Start the practice</button>${back}</div>`);
+ const draw=()=>{const [w,t,v]=video[k];$("#stage").innerHTML=v;$("#face").innerHTML=avatar(w);$("#cap").innerHTML=`<b>${w==="R"?"Professor Minton":"Randy"}:</b> ${t}`;$("#pos").textContent=`Scene ${k+1} of ${video.length}`};
+ const label=()=>$("#play").textContent=playing?"Pause":"Play";
+ const run=()=>{draw();if(!playing)return;say(video[k][1],video[k][0],()=>{if(k<video.length-1){k++;run()}else{playing=false;label()}})};
+ $("#play").onclick=()=>{playing=!playing;label();playing?run():hush()};
+ $("#prev").onclick=()=>{hush();k=Math.max(0,k-1);run()};$("#nxt").onclick=()=>{hush();k=Math.min(video.length-1,k+1);run()};draw()}
+function activity(i){const l=L[i];let k=0;
+ screen(`<div class="card"><h2>${l.t}: your turn</h2><p id="pos"></p><div class="bar" aria-hidden="true"><i id="pb"></i></div><div id="q"></div></div><details class="card"><summary><b>Cheat sheet</b></summary>${CHEAT}</details><div class="row"><button onclick="lesson(${i})">Watch the video again</button>${back}</div>`);
+ const go=()=>{hush();$("#pos").textContent=`Task ${k+1} of ${l.qs.length}. Snack waiting: ${l.snack[1]}.`;$("#pb").style.width=k/l.qs.length*100+"%";ask($("#q"),l.qs[k],{done:()=>{k++;k<l.qs.length?go():award(i)}})};go()}
+function award(i){st.done[i]=1;save();const l=L[i];
+ screen(`<div class="card" style="text-align:center"><div class="pop" style="font-size:96px" role="img" aria-label="${l.snack[1]}">${l.snack[0]}</div><h2>Snack time, Ivey!</h2><p>You earned a ${l.snack[1]} and the <b>${l.badge}</b> badge.</p><div>${shelf()}</div><div class="row" style="justify-content:center">${i<L.length-1?`<button class="p" onclick="lesson(${i+1})">Next chapter</button>`:`<button class="p" onclick="finalTest()">Final Challenge</button>`}${back}</div></div>`);say(`Snack time, Ivey! You earned a ${l.snack[1]}.`,"S")}
+function gym(){screen(`<div class="card"><h2>Practice Gym</h2><p>New numbers every time. Five first-try answers in a row earns a bonus snack.</p><div class="row">${DRILLS.map((d,i)=>`<button data-d="${i}">${d[0]}</button>`).join("")}</div></div><div class="card" id="g" hidden><p id="score" role="status"></p><div id="q"></div></div><div class="row">${back}</div>`);
+ app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{let n=0,right=0,streak=0;$("#g").hidden=false;const go=()=>{hush();$("#score").textContent=`${b.textContent}. First-try correct: ${right} of ${n}. Streak: ${streak}.${streak>=5?" 🌮 Bonus snack: a street taco!":""}`;ask($("#q"),DRILLS[b.dataset.d][1](),{done:f=>{n++;if(f){right++;streak++}else streak=0;go()}});$("#g").scrollIntoView()};go()})}
+function finalTest(){if(count()<L.length)return screen(`<div class="card"><h2>Final Challenge</h2><p>Earn all ${L.length} badges to unlock it. You have ${count()}.</p><div class="row">${back}</div></div>`);
+ if(st.final)return certificate();
+ const qs=[gBasic(),gFunc(),gFunc(),gAbs(),gIf(),pick(L[5].qs),pick(L[6].qs),gPivot(),gPivot(),pick(L[0].qs.filter(q=>q.type==="mc"))];let k=0,right=0;
+ screen(`<div class="card"><h2>Final Challenge</h2><p>Ten tasks, one try each. Get 8 or more to earn your certificate.</p><p id="pos" role="status"></p><div id="q"></div></div><div class="row">${back}</div>`);
+ const go=()=>{hush();$("#pos").textContent=`Task ${k+1} of ${qs.length}. Score ${right}.`;ask($("#q"),qs[k],{test:true,done:ok=>{if(ok)right++;k++;if(k<qs.length)return go();if(right>=8){st.final=true;save();certificate()}else screen(`<div class="card"><h2>${right} of 10. So close.</h2><p>Visit the Practice Gym, then try again.</p><div class="row"><button class="p" onclick="finalTest()">Try again</button><button onclick="gym()">Practice Gym</button></div></div>`)}})};go()}
+function certificate(){screen(`<div class="card"><h2>You did it! 🎂 Celebration cake time.</h2><label>Name on certificate <input id="nm" maxlength="40"></label><canvas id="c" width="1100" height="780" role="img"></canvas><div class="row"><button class="p" id="dl">Download certificate</button>${back}</div></div>`);
+ const c=$("#c"),x=c.getContext("2d"),n=$("#nm");n.value=st.name;
+ const draw=()=>{const name=n.value.trim()||"Your Name";x.fillStyle="#fffdf5";x.fillRect(0,0,1100,780);x.strokeStyle="#15803d";x.lineWidth=18;x.strokeRect(20,20,1060,740);x.textAlign="center";
+  const w=(t,y,f,col="#14213d")=>{x.font=f;x.fillStyle=col;x.fillText(t,550,y,960)};
+  w("Certificate of Completion",140,"bold 56px Georgia,serif");w("This certifies that",215,"26px Georgia,serif");w(name,300,"italic bold 60px Georgia,serif","#1d4ed8");w("completed Excel Basics through PivotTables",370,"30px Georgia,serif");w("Randy Brown Insurance Agency Simulation",412,"24px Georgia,serif");
+  L.forEach((l,i)=>{x.font="24px Georgia,serif";x.fillStyle="#14213d";x.fillText(l.snack[0]+" "+l.badge,i%2?750:350,485+Math.floor(i/2)*48)});
+  w(new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),715,"24px Georgia,serif");c.setAttribute("aria-label",`Certificate of completion for ${name}`)};
+ n.oninput=()=>{st.name=n.value;save();draw()};draw();
+ $("#dl").onclick=()=>{const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="Excel-Certificate.png";a.click()};say("Congratulations, Ivey. You did it.")}
+home();
+</script>
+</body>
+</html>
